@@ -403,6 +403,39 @@ function MatchBlock({ score, reasons }) {
   );
 }
 
+function AccountProfile({ me }) {
+  const name = me.full_name?.trim() || 'Your account';
+  const initials = name.split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase();
+  const roleLabel = nice(me.role);
+  const profileLink = me.role === 'job_seeker'
+    ? ['#/profile', 'Edit job-seeker profile']
+    : ['#/company', 'Manage company profile'];
+
+  return (
+    <>
+      <h1>My account</h1>
+      <section className="card account-profile" aria-label="Your account details">
+        <div className="account-avatar account-avatar-large" aria-hidden="true">{initials || '?'}</div>
+        <div className="account-heading">
+          <h2>{name}</h2>
+          <span className="badge">{roleLabel}</span>
+        </div>
+        <dl className="account-details">
+          {me.email && <div><dt>Email</dt><dd>{me.email}</dd></div>}
+          {me.phone && <div><dt>Phone</dt><dd>{me.phone}</dd></div>}
+        </dl>
+      </section>
+      <section className="card">
+        <h2>Manage your profile</h2>
+        <p className="muted">Update your details to keep your account information current.</p>
+        {me.role === 'admin'
+          ? <a className="btn" href="#/admin">Open admin dashboard</a>
+          : <a className="btn" href={profileLink[0]}>{profileLink[1]}</a>}
+      </section>
+    </>
+  );
+}
+
 const WORK_SCENES = [
   { image: 'agriculture', label: 'agriculture', words: ['agriculture', 'agricultural', 'farm', 'farming', 'livestock', 'crop'] },
   { image: 'construction', label: 'construction', words: ['construction', 'builder', 'building', 'brick', 'plumb', 'carpenter'] },
@@ -478,7 +511,7 @@ export default function App() {
     if (!session) return setMe(null);
     const { data, error } = await sb.from('profiles').select('*').eq('id', session.user.id).maybeSingle();
     if (error) throw error;
-    setMe(data);
+    setMe(data ? { ...data, email: session.user.email } : null);
   };
 
   useEffect(() => {
@@ -558,6 +591,7 @@ export default function App() {
     else if (path === 'job') page = <JobPage sb={sb} me={me} master={master} id={arg} notify={notify} />;
     else if (path === 'login') page = <Login sb={sb} refreshMe={refreshMe} navigate={navigate} notify={notify} />;
     else if (path === 'signup') page = <Signup sb={sb} refreshMe={refreshMe} navigate={navigate} notify={notify} />;
+    else if (path === 'account') page = me ? <AccountProfile me={me} /> : <LoginRequired role="signed-in user" />;
     else if (path === 'profile') page = me?.role === 'job_seeker' ? <Profile sb={sb} me={me} setMe={setMe} master={master} notify={notify} /> : <LoginRequired role="job seeker" />;
     else if (path === 'recommended') page = me?.role === 'job_seeker' ? <Recommended sb={sb} /> : <LoginRequired role="job seeker" />;
     else if (path === 'applications') page = me?.role === 'job_seeker' ? <Applications sb={sb} me={me} /> : <LoginRequired role="job seeker" />;
@@ -572,6 +606,8 @@ export default function App() {
   if (me?.role === 'job_seeker') links.push(['#/recommended', 'Recommended'], ['#/applications', 'My applications'], ['#/profile', 'My profile']);
   if (me && ['employer', 'government'].includes(me.role)) links.push(['#/company', 'My company']);
   if (me?.role === 'admin') links.push(['#/admin', 'Admin']);
+  const accountName = me?.full_name?.trim() || 'My account';
+  const accountInitials = accountName.split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase();
 
   return (
     <>
@@ -583,7 +619,13 @@ export default function App() {
         <nav id="nav" aria-label="Main">
           {!isConfigured ? <span>Setup required</span> : <>
             {links.map(([href, label]) => <a key={href} href={href} aria-current={window.location.hash === href ? 'page' : undefined}>{label}</a>)}
-            {me ? <button className="link" onClick={logout}>Log out</button> : <><a href="#/login">Log in</a><a className="cta" href="#/signup">Sign up</a></>}
+            {me ? <>
+              <a className="account-link" href="#/account" aria-current={window.location.hash === '#/account' ? 'page' : undefined} aria-label={`View profile for ${accountName}`}>
+                <span className="account-avatar" aria-hidden="true">{accountInitials || '?'}</span>
+                <span className="account-name">{accountName}</span>
+              </a>
+              <button className="link" onClick={logout}>Log out</button>
+            </> : <><a href="#/login">Log in</a><a className="cta" href="#/signup">Sign up</a></>}
           </>}
         </nav>
       </header>

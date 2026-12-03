@@ -49,6 +49,88 @@ body {
   border-radius: 999px;
 }
 
+#nav .account-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 220px;
+  padding: 4px 10px 4px 4px;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 999px;
+}
+
+#nav .account-link[aria-current] {
+  border-color: var(--maize);
+}
+
+#nav .account-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-avatar {
+  display: inline-grid;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--maize);
+  color: var(--ink);
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.account-profile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.account-avatar-large {
+  flex-basis: 68px;
+  width: 68px;
+  height: 68px;
+  font-size: 1.25rem;
+}
+
+.account-heading {
+  min-width: 0;
+}
+
+.account-heading h2 {
+  margin: 0 0 4px;
+  overflow-wrap: anywhere;
+}
+
+.account-details {
+  display: grid;
+  flex: 1 1 100%;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 10px;
+  margin: 4px 0 0;
+}
+
+.account-details > div {
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f2f6f5;
+}
+
+.account-details dt {
+  color: var(--muted);
+  font-size: .85rem;
+  font-weight: 600;
+}
+
+.account-details dd {
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+}
+
 main {
   width: min(100%, 1160px);
   padding: clamp(16px, 3vw, 32px);
@@ -347,6 +429,14 @@ tbody tr:hover {
   #nav a,
   #nav button {
     padding: 7px 4px;
+  }
+
+  #nav .account-link {
+    padding: 4px 8px 4px 4px;
+  }
+
+  #nav .account-name {
+    max-width: 130px;
   }
 
   .hero {
