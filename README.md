@@ -59,7 +59,9 @@ After running `schema.sql` and creating `sample-employer@job-connect-malawi.inva
 
 ## Deploy the website
 
-The root `netlify.toml` configures Netlify to build from `web` and publish `web/dist`. Connect the GitHub repository to Netlify and deploy; the app is then available over HTTPS.
+The root `netlify.toml` configures Netlify to build from `web` and publish `web/dist`. Netlify is connected to the repository, but its current team has paused production deploys after reaching its credit limit.
+
+GitHub Actions is configured to publish the website to GitHub Pages whenever changes are pushed to `main`. After the first successful workflow, the public site URL is <https://harrymkupatira085-hash.github.io/job-connect-malawi/>.
 
 ## Build and install the Android app
 

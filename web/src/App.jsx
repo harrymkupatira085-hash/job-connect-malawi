@@ -430,7 +430,7 @@ function JobImage({ job, compact = false, featured = false }) {
   return (
     <img
       className={`job-image${compact ? ' job-image-compact' : ''}${featured ? ' job-image-featured' : ''}`}
-      src={`/job-images/${scene.image}.jpg`}
+      src={`${import.meta.env.BASE_URL}job-images/${scene.image}.jpg`}
       alt={`Photo showing ${scene.label} work`}
       loading="lazy"
       decoding="async"
@@ -578,7 +578,7 @@ export default function App() {
       <header className="top">
         <a className="skip" href="#app">Skip to content</a>
         <a className="brand" href="#/" aria-label="JobLens home">
-          <img src="/joblens-logo.png" alt="JobLens - Find your next job" width="1600" height="500" />
+          <img src={`${import.meta.env.BASE_URL}joblens-logo.png`} alt="JobLens - Find your next job" width="1600" height="500" />
         </a>
         <nav id="nav" aria-label="Main">
           {!isConfigured ? <span>Setup required</span> : <>
