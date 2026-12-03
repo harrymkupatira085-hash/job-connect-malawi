@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">JobLens</string>
+    <string name="title_activity_main">JobLens</string>
+    <string name="package_name">mw.jobconnectmalawi.joblens</string>
+    <string name="custom_url_scheme">mw.jobconnectmalawi.joblens</string>
+</resources>

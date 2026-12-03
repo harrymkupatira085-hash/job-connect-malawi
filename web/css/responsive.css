@@ -1,0 +1,84 @@
+.searchbar {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.searchbar input:first-child {
+  grid-column: span 2;
+}
+
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.dashboard-stats .card {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+}
+
+.dashboard-stats strong {
+  color: var(--lake-dark);
+  font-size: 1.5rem;
+}
+
+.dashboard-stats span {
+  color: var(--muted);
+}
+
+.filter-control {
+  max-width: 320px;
+  margin: 12px 0;
+}
+
+.table-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.status-open,
+.status-shortlisted,
+.status-interview,
+.status-offer,
+.status-hired {
+  background: #d7eee3;
+  color: #0a4d33;
+}
+
+.status-closed,
+.status-rejected {
+  background: #f3e3e1;
+  color: #7d211b;
+}
+
+.btn,
+button.link {
+  min-height: 44px;
+}
+
+@media (max-width: 900px) {
+  .searchbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .searchbar input:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .searchbar {
+    grid-template-columns: 1fr;
+  }
+
+  .searchbar input:first-child {
+    grid-column: auto;
+  }
+
+  .scroll table {
+    min-width: 640px;
+  }
+}

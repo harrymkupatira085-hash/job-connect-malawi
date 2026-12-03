@@ -1,0 +1,60 @@
+.job-card {
+  display: grid;
+  grid-template-columns: minmax(150px, 220px) minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+}
+
+.job-card-content {
+  min-width: 0;
+}
+
+.job-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  overflow: hidden;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 6px;
+  background: #e7efeb;
+}
+
+.job-image-featured {
+  max-height: 300px;
+  margin-bottom: 16px;
+  aspect-ratio: 16 / 7;
+}
+
+.job-image-compact {
+  width: 64px;
+  min-width: 64px;
+  aspect-ratio: 16 / 11;
+}
+
+.application-job,
+.company-job {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.company-job {
+  min-width: 220px;
+}
+
+@media (max-width: 640px) {
+  .job-card {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .job-card .job-image {
+    aspect-ratio: 16 / 8;
+  }
+
+  .job-detail-card .job-image-featured {
+    max-height: 220px;
+  }
+}

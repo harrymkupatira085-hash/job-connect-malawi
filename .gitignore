@@ -1,0 +1,17 @@
+# Dependencies and build output
+web/node_modules/
+web/dist/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+web/.env
+web/.env.*
+!web/.env.example
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
