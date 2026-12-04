@@ -367,14 +367,17 @@ function Signup({ sb, refreshMe, navigate, notify }) {
     const { data, error } = await sb.auth.signUp({
       email: form.get('email'),
       password: form.get('password'),
-      options: { data: { full_name: form.get('full_name').trim(), phone: form.get('phone').trim() || null, role } },
+      options: {
+        data: { full_name: form.get('full_name').trim(), phone: form.get('phone').trim() || null, role },
+        emailRedirectTo: new URL(import.meta.env.BASE_URL, window.location.origin).href,
+      },
     });
     if (error) return notify(error.message, true);
     if (!data.session) return setConfirm(true);
     await refreshMe();
     navigate(role === 'employer' ? '#/company' : '#/profile');
   };
-  if (confirm) return <div className="card narrow"><h1>Check your email</h1><p>We sent a link to confirm your address. Then log in.</p><p><a className="btn" href="#/login">Log in</a></p></div>;
+  if (confirm) return <div className="card narrow"><h1>Check your inbox</h1><p>We sent a JobLens account confirmation link. Open it to verify your email and return to JobLens, then log in.</p><p><a className="btn" href="#/login">Go to log in</a></p></div>;
   return (
     <div className="card narrow">
       <h1>Sign up</h1>

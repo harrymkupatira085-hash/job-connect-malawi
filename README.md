@@ -29,7 +29,11 @@ Phone one-time code login (needs an SMS provider), SMS/USSD, push notifications,
 2. Open **SQL Editor**, paste all of `supabase/schema.sql`, and click **Run**. This creates tables, security rules, the matching function, the private `documents` storage bucket, and the starting data (all districts, sectors and skills).
    If the database is already set up, run `supabase/upgrade_search_and_recommendations.sql` once instead. It fixes matching explanations and adds indexes used by search and paginated lists without recreating tables.
 3. Open **Project Settings > API Keys**. Copy the **Project URL** and the **anon/public** or **publishable** key into `web/js/config.js`. Never use a `service_role` or secret key in the website.
-4. While testing, go to **Authentication > Providers > Email** and turn off "Confirm email" so you can log in straight after sign-up. Turn it back on before launch.
+4. To test without waiting for email, you can temporarily turn off **Authentication > Providers > Email > Confirm email**. Turn it back on for real user verification.
+   For the branded JobLens verification flow:
+   - In **Authentication > URL Configuration**, set the Site URL to `https://harrymkupatira085-hash.github.io/job-connect-malawi/` and allow that URL plus `http://localhost:5173/` for local testing.
+   - In **Authentication > Email Templates > Confirm signup**, set the subject to `Confirm your JobLens account` and paste `supabase/confirm-signup-template.html` as the message body.
+   - To replace Supabase's default sender address/name, configure SMTP with a verified sender address. The website directs confirmation back to JobLens, but the sender identity is controlled by the email provider.
 5. Run the React website from the `web` folder:
    ```bash
    cd web
