@@ -17,7 +17,7 @@
 .foot-about p {
   max-width: 48ch;
   margin: 8px 0;
-  color: #d7e5e2;
+  color: #e2e8ef;
 }
 
 .foot-brand {
@@ -50,7 +50,7 @@
   display: block;
   width: fit-content;
   margin: 6px 0;
-  color: #d7e5e2;
+  color: #e2e8ef;
   text-decoration: none;
 }
 
@@ -66,8 +66,8 @@
   justify-content: space-between;
   gap: 8px;
   padding-top: 14px;
-  border-top: 1px solid #456b69;
-  color: #d7e5e2;
+  border-top: 1px solid #586c80;
+  color: #e2e8ef;
   font-size: .85rem;
 }
 

@@ -1,12 +1,32 @@
 :root {
-  --surface-shadow: 0 10px 28px rgb(23 53 48 / 7%);
-  --surface-shadow-hover: 0 18px 38px rgb(23 53 48 / 13%);
+  --lake: #526b84;
+  --lake-dark: #354a60;
+  --maize: #c8ea3a;
+  --ink: #283746;
+  --muted: #657381;
+  --bg: #f1f3f5;
+  --line: #dce2e8;
+  --card: #fff;
+  --bad: #b3261e;
+  --surface-soft: #f1f3f6;
+  --surface-shadow: 0 10px 28px rgb(40 55 70 / 7%);
+  --surface-shadow-hover: 0 18px 38px rgb(40 55 70 / 13%);
   --radius-card: 18px;
+}
+
+:focus-visible {
+  outline-color: #526b84;
+}
+
+input,
+select,
+textarea {
+  border-color: #c6d0db;
 }
 
 body {
   background:
-    radial-gradient(ellipse at 92% 8%, rgb(11 93 94 / 7%), transparent 30rem),
+    radial-gradient(ellipse at 92% 8%, rgb(82 107 132 / 8%), transparent 30rem),
     var(--bg);
 }
 
@@ -15,8 +35,8 @@ body {
   top: 0;
   z-index: 30;
   padding: 12px clamp(16px, 4vw, 40px);
-  background: rgb(7 63 64 / 96%);
-  box-shadow: 0 4px 18px rgb(8 35 34 / 14%);
+  background: rgb(53 74 96 / 96%);
+  box-shadow: 0 4px 18px rgb(40 55 70 / 14%);
   backdrop-filter: blur(14px);
 }
 
@@ -41,7 +61,7 @@ body {
 
 #nav a:not(.cta):hover,
 #nav button:hover {
-  color: #ffe4a0;
+  color: #e2f49a;
 }
 
 #nav a.cta {
@@ -117,7 +137,7 @@ body {
   min-width: 0;
   padding: 10px 12px;
   border-radius: 10px;
-  background: #f2f6f5;
+  background: var(--surface-soft);
 }
 
 .account-details dt {
@@ -142,10 +162,10 @@ main {
   isolation: isolate;
   overflow: hidden;
   padding: clamp(24px, 5vw, 52px);
-  border: 1px solid rgb(255 255 255 / 13%);
+  border: 1px solid rgb(255 255 255 / 18%);
   border-radius: 24px;
-  background: linear-gradient(132deg, #0b6868 0%, #0b5d5e 48%, #073f40 100%);
-  box-shadow: 0 18px 44px rgb(7 63 64 / 18%);
+  background: linear-gradient(132deg, #6d849a 0%, #526b84 48%, #354a60 100%);
+  box-shadow: 0 18px 44px rgb(40 55 70 / 18%);
 }
 
 .hero::after {
@@ -170,7 +190,7 @@ main {
 }
 
 .hero p {
-  color: #e2f2ef;
+  color: #edf2f7;
 }
 
 .searchbar {
@@ -186,7 +206,7 @@ main {
   flex: 1 1 165px;
   min-width: 0;
   min-height: 50px;
-  border: 1px solid #d5e1de;
+  border: 1px solid #cbd4de;
   border-radius: 12px;
   transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
 }
@@ -200,8 +220,8 @@ main {
 input:focus,
 select:focus,
 textarea:focus {
-  border-color: #0b7774;
-  box-shadow: 0 0 0 4px rgb(11 119 116 / 13%);
+  border-color: #526b84;
+  box-shadow: 0 0 0 4px rgb(82 107 132 / 16%);
   outline: 0;
 }
 
@@ -215,13 +235,13 @@ textarea:focus {
   min-height: 46px;
   padding: 10px 20px;
   border-radius: 11px;
-  box-shadow: 0 3px 8px rgb(7 63 64 / 12%);
+  box-shadow: 0 3px 8px rgb(40 55 70 / 12%);
   transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
 }
 
 .btn:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgb(7 63 64 / 18%);
+  box-shadow: 0 8px 18px rgb(40 55 70 / 18%);
 }
 
 .btn:active:not(:disabled) {
@@ -229,7 +249,7 @@ textarea:focus {
 }
 
 .btn.maize {
-  background: linear-gradient(135deg, #ffd05a, #f2b632);
+  background: linear-gradient(135deg, #ddf47b, var(--maize));
 }
 
 .card {
@@ -242,7 +262,7 @@ textarea:focus {
   align-items: stretch;
   gap: clamp(16px, 2.4vw, 26px);
   padding: clamp(12px, 1.8vw, 18px);
-  border-color: rgb(211 222 219 / 85%);
+  border-color: rgb(210 218 226 / 90%);
   border-radius: var(--radius-card);
   box-shadow: var(--surface-shadow);
   animation: card-enter 420ms ease both;
@@ -256,7 +276,7 @@ textarea:focus {
 
 .job-card:hover {
   transform: translateY(-3px);
-  border-color: #9dc5bb;
+  border-color: #b5d54b;
   box-shadow: var(--surface-shadow-hover);
 }
 
@@ -294,7 +314,7 @@ textarea:focus {
 }
 
 .job-card h3 a:hover {
-  color: #0b7774;
+  color: var(--lake);
 }
 
 .company {
@@ -308,9 +328,9 @@ textarea:focus {
 
 .facts li {
   padding: 4px 9px;
-  border: 1px solid #e8efed;
+  border: 1px solid #e2e7ec;
   border-radius: 999px;
-  background: #f5f8f7;
+  background: #f6f7f9;
   font-size: .88rem;
 }
 
@@ -332,6 +352,19 @@ fieldset {
   background: rgb(255 255 255 / 70%);
 }
 
+.badge {
+  background: #e8edf2;
+}
+
+.badge.ok {
+  background: #eff6d3;
+  color: #40530c;
+}
+
+.bar {
+  background: #e5e9ee;
+}
+
 .scroll {
   border: 1px solid var(--line);
   border-radius: 14px;
@@ -343,7 +376,7 @@ table {
 }
 
 th {
-  background: #edf4f2;
+  background: #e9edf2;
   color: var(--lake-dark);
 }
 
@@ -352,7 +385,7 @@ tbody tr {
 }
 
 tbody tr:hover {
-  background: #f5f9f8;
+  background: #f4f6f8;
 }
 
 .foot {
